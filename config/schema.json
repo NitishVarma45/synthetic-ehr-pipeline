@@ -1,0 +1,124 @@
+{
+  "patient": {
+    "patient_id": "UUID",
+    "gender": "M | F | Other",
+    "date_of_birth": "YYYY-MM-DD",
+    "age": "integer",
+    "race": "string",
+    "ethnicity": "string",
+    "marital_status": "string",
+    "language": "string",
+    "address": {
+      "city": "string",
+      "state": "string",
+      "country": "India",
+      "zip": "string"
+    }
+  },
+  "encounters": [
+    {
+      "encounter_id": "UUID",
+      "date": "YYYY-MM-DD",
+      "type": "outpatient | inpatient | emergency | wellness",
+      "reason_code": "SNOMED-CT code",
+      "reason_description": "string",
+      "duration_minutes": "integer"
+    }
+  ],
+  "diagnoses": [
+    {
+      "icd10_code": "string",
+      "description": "string",
+      "onset_date": "YYYY-MM-DD",
+      "status": "active | resolved | chronic"
+    }
+  ],
+  "medications": [
+    {
+      "rxnorm_code": "string",
+      "name": "string",
+      "dosage": "string",
+      "frequency": "string",
+      "start_date": "YYYY-MM-DD",
+      "end_date": "YYYY-MM-DD | null"
+    }
+  ],
+  "lab_results": [
+    {
+      "loinc_code": "string",
+      "test_name": "string",
+      "value": "float",
+      "unit": "string",
+      "reference_range": "string",
+      "flag": "normal | high | low | critical",
+      "date": "YYYY-MM-DD"
+    }
+  ],
+  "vitals": {
+    "height_cm": "float",
+    "weight_kg": "float",
+    "bmi": "float",
+    "blood_pressure_systolic": "integer",
+    "blood_pressure_diastolic": "integer",
+    "heart_rate": "integer",
+    "temperature_c": "float",
+    "spo2_percent": "float"
+  },
+  "clinical_notes": [
+    {
+      "encounter_id": "UUID (ref: encounters.encounter_id)",
+      "text": "string",
+      "language_primary": "hi",
+      "language_secondary": "en",
+      "mix_type": "hin-eng",
+      "script": "roman",
+      "code_mixing_index": "float (0.0 to 1.0)",
+      "note_type": "admission | discharge | progress | consultation",
+      "generated_by": "llm-nim | llm-ollama"
+    },
+    {
+      "encounter_id": "UUID (ref: encounters.encounter_id)",
+      "text": "string",
+      "language_primary": "te",
+      "language_secondary": "en",
+      "mix_type": "tel-eng",
+      "script": "roman",
+      "code_mixing_index": "float (0.0 to 1.0)",
+      "note_type": "admission | discharge | progress | consultation",
+      "generated_by": "llm-nim | llm-ollama"
+    },
+    {
+      "encounter_id": "UUID (ref: encounters.encounter_id)",
+      "text": "string",
+      "language_primary": "en",
+      "language_secondary": "en",
+      "mix_type": "en-only",
+      "script": "roman",
+      "code_mixing_index": 0.0,
+      "note_type": "admission | discharge | progress | consultation",
+      "generated_by": "llm-nim | llm-ollama"
+    },
+    {
+      "encounter_id": "UUID (ref: encounters.encounter_id)",
+      "text": "string",
+      "language_primary": "hi",
+      "language_secondary": null,
+      "mix_type": "hi-only",
+      "script": "devanagari",
+      "code_mixing_index": 0.0,
+      "note_type": "admission | discharge | progress | consultation",
+      "generated_by": "llm-nim | llm-ollama"
+    },
+    {
+      "encounter_id": "UUID (ref: encounters.encounter_id)",
+      "text": "string",
+      "language_primary": "te",
+      "language_secondary": null,
+      "mix_type": "te-only",
+      "script": "telugu",
+      "code_mixing_index": 0.0,
+      "note_type": "admission | discharge | progress | consultation",
+      "generated_by": "llm-nim | llm-ollama"
+    }
+  ]
+}
